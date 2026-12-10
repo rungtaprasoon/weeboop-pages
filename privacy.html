@@ -1,0 +1,210 @@
+---
+effective: "2026-12-09"
+operator: "Prasoon Rungta"
+support_email: "rungtaprasoon@gmail.com"
+minimum_age: "18"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>weeboop privacy policy (beta)</title>
+<style>
+body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #1d1d1f; max-width: 42em; margin: 0 auto; padding: 2em 1.2em 4em; }
+h1 { font-size: 1.8em; line-height: 1.2; margin-bottom: 0.3em; }
+h2 { font-size: 1.25em; margin-top: 1.8em; }
+h3 { font-size: 1.08em; margin-top: 1.4em; }
+li { margin: 0.35em 0; }
+a { color: #0a64d6; }
+</style>
+</head>
+<body>
+<h1>weeboop privacy policy (beta)</h1>
+<p><em>Effective {{ page.effective }}.</em></p>
+<p>weeboop is an app for meeting the people around you, and for staying in touch with the ones you meet. This is a test version, run by {{ page.operator }}. This page says what the app keeps about you, why, where it is kept, who handles it for us, and how to delete it.</p>
+<h2>The short version</h2>
+<ul>
+<li>weeboop keeps what it needs to work: your account, your profile, the people you boop, your hellos, your messages and your posts.
+</li>
+<li>No ads, no selling your data, no tracking you across other apps, and no analytics.
+</li>
+<li>While you are visible, and whenever the app is open, your phone sends its position to our server. The server keeps your latest position and the last 30 days of them, where no phone can read them, yours included. Other people in the app only ever get a spot blurred to about 50 metres, and only while you are both visible. All of it goes when you delete your account. A post also carries the exact place its photo was taken, and in the app only your boops see it.
+</li>
+<li>You can delete your account in the app at any time. What that removes, and the little it keeps, is under "Deleting your account".
+</li>
+</ul>
+<h2>What weeboop keeps, and why</h2>
+<h3>Your account</h3>
+<p>You sign in with Apple or with Google: those are the only ways in. weeboop never sees a password: Apple or Google does the signing in, and there is no email or phone sign-in.</p>
+<ul>
+<li><strong>Your account id.</strong> Our sign-in service gives your account an id. Everything below is kept against it. It also keeps the Apple or Google account id that signed you in, and which of the two you used. With each sign-in, our sign-in service also keeps the IP address and the kind of device it came from.
+</li>
+<li><strong>Your email.</strong> The app never asks Apple for your email: it asks only for your name. When you sign in with Google, Google includes your Google email address, and our sign-in service keeps it with your sign-in record. That record is kept apart from the app's own data: the app's tables have no field for an email, and a database test checks that. The app never reads your email or shows it, and it is used for nothing but signing you in. When you sign in, the sign-in service also looks for an account with the same email, so that one person with both an Apple and a Google sign-in can be one account.
+</li>
+<li><strong>Your invite.</strong> You join the beta through Apple's TestFlight, from a public link or an email invite. Apple keeps the list of testers. It isn't kept in weeboop's backend. If {{ page.operator }} invites you by email, that is done through Apple's API from a session of Claude, Anthropic's AI assistant, so your email also passes through Anthropic's service on its way to Apple.
+</li>
+</ul>
+<h3>Your profile</h3>
+<ul>
+<li><strong>Name, card photo and one-line prompt,</strong> with how the photo is framed, and how you'd like people nearby to approach you: "Message me first" or "Say hi in person". These make your card. Anyone signed in to weeboop can see your card.
+</li>
+<li><strong>Profile photo.</strong> If you choose a second photo for your profile, only people you have booped can see it in the app.
+</li>
+<li><strong>Bio.</strong> In the app, only people you have booped can read it.
+</li>
+<li><strong>Hometown.</strong> A city name, and its position rounded to about a kilometre. It has one job: it gives your own maps a place to open, your city map when your phone can't tell where you are, and your memory map while it is still empty. No screen in the app shows your hometown to anyone, a boop included. The text you type while searching for it goes to Apple's map search to find the city.
+</li>
+<li><strong>Private notes</strong> stay on your phone. They are never uploaded.
+</li>
+</ul>
+<h3>Booping someone</h3>
+<p>A boop happens when two phones running weeboop are held together.</p>
+<ul>
+<li><strong>Between the two phones.</strong> Over Bluetooth, your phone sends a random id that changes and is never stored. Only after the two phones match does it send your account id and your name to the other phone. If you haven't set a name yet, your phone's own name is sent instead. The phones also use Nearby Interaction to measure the distance between them, and the motion sensor to feel the bump. Those readings stay on the phones.
+</li>
+<li><strong>On our server.</strong> A record that you two bumped (your two account ids, the times, and whether the phones measured their distance with Nearby Interaction or with Bluetooth's signal strength), each person's yes, and the conversation that opens between you. If one of you later un-boops, a record of that is kept for you both.
+</li>
+<li><strong>Where you met.</strong> When you say yes, your phone sends its position to Apple's maps to look up the name of the city you're in. It also works out which square of the map, about 1 km across, you are in. Only the city's name and the middle of that square are kept, with your yes and as where the two of you met, never your phone's own position. In the app, only the two of you can read where you met, and a newer boop between you replaces it. With location off, nothing is kept. This lookup never sends the position to our server.
+</li>
+</ul>
+<h3>Messages</h3>
+<p>The text of each message you send a boop, or someone you said hello to or who said hello to you, when it was sent, and when it was delivered and read. If you unsend a message, its text is erased and an empty message stays in its place. If you delete a message for yourself, a note that you hid it is kept, for you alone in the app.</p>
+<h3>Hellos</h3>
+<p>You can say hello to someone you can see: you are both visible, inside each other's circle, you haven't booped, and neither of you has blocked the other. A hello is one message, and it waits 24 hours for their reply: nothing more can be sent while it waits, and if they haven't replied by then, you can send a new hello. Once they reply it is a conversation, and the two of you can write in it only while you are near each other and for 2 minutes after.</p>
+<ul>
+<li><strong>What is kept.</strong> The hello: its message, who sent it, and when it was answered. That you opened a hello you got, kept for you alone in the app. When the two of you were last near enough to talk, and whether your conversation was open at the last position either of you sent, which no phone reads.
+</li>
+<li><strong>How long.</strong> A hello nobody answered is read by you both for 24 hours, by its sender for 24 more, and then by neither of you, and it is deleted after its 48 hours. A conversation between two people who have not booped is deleted 30 days after its last message. Between two boops, neither clock runs.
+</li>
+</ul>
+<h3>Posts</h3>
+<ul>
+<li><strong>The photo.</strong> Before upload your phone makes resized copies and strips the photo's hidden details (EXIF), its location among them, from every copy.
+</li>
+<li><strong>Its time and place.</strong> A post keeps the time the photo was taken and the exact place, kept apart from the photo file. They come from the photo itself, or from your phone's location when you take it in the app. A photo with no time or no place can't be posted.
+</li>
+<li><strong>Its words.</strong> The caption you write, and the venue's name when you take the photo in the app at a known venue.
+</li>
+<li><strong>Who sees it in the app.</strong> You and the people you have booped. A moment leaves the map after a week and stays in your memories. A memory you add yourself is never on the map: it goes straight into your memories. You can hide either from your boops there.
+</li>
+<li><strong>Reactions and views.</strong> A reaction is kept with your account, and the post's author sees who reacted. That you looked at a post is kept for you alone in the app: its author never learns who looked.
+</li>
+</ul>
+<h3>Your position</h3>
+<ul>
+<li><strong>What is sent.</strong> While you are visible, and whenever the app is open, your phone sends its position to our server: where it is, how accurate iOS says that is, and, while you are visible, the reach you chose. It sends it again each time you move about 30 metres, and at least once a minute. With the app in the background and you not visible, your phone reads no position and sends nothing. With location off, it sends nothing.
+</li>
+<li><strong>What is kept.</strong> Your latest position, and every position sent in the last 30 days, at most one every 15 seconds unless your reach changed, each with our server's time and whether you were visible. With each position we keep how accurate iOS said it was, and with your latest position, while you are visible, the reach you chose. If your phone is marked as moving faster than an honest phone can, the server keeps the time it was marked, with no position. Anything older than 30 days is deleted every day.
+</li>
+<li><strong>Who can read it.</strong> Our server, and the tools we run it with (see Anthropic below). No phone can read it, yours included.
+</li>
+<li><strong>What other people in the app get.</strong> Only a spot blurred to about 50 metres, and only while you are both visible (see "Being visible").
+</li>
+<li><strong>When you delete your account,</strong> your latest position and all your history go with it.
+</li>
+</ul>
+<h3>Being visible</h3>
+<p>Being visible lets people near you see your card and say hello to you. You choose when, and for how long: 15 minutes, an hour, or until you stop, which ends on its own after 3 hours.</p>
+<ul>
+<li>While you are visible, your phone reads its position and keeps reading it while locked, until your visible time ends. The app asks for location only "while using the app" and never for "always".
+</li>
+<li>You and another visible person see each other only when you are inside each other's circle: no farther apart than the smaller of your two reaches. Their phone is told your name and account id and a spot blurred to about 50 metres, the same spot for everyone who asks. Your exact location is never shared with anyone in the app. Their phone is never told how accurate your position is, your reach, or anything about your visible time. People near you come nearest first.
+</li>
+<li>Their City shows you as a dot on its map and as a face on its nearby side, and either opens your card. When you come inside someone's circle, or stop being visible inside it, their phone is only told to ask again: the nudge carries nothing of you, no id, no place and no time.
+</li>
+<li>The server can't check where a phone really is. So a phone that reports a false location can see who is visible near that place.
+</li>
+</ul>
+<h3>Blocks and reports</h3>
+<ul>
+<li><strong>Block.</strong> We keep who you blocked. The person you block is never told and can't see it. Between two people who haven't booped, a block lets no hello or message through, either way, for as long as it stands, and nothing either of you reads names the block.
+</li>
+<li><strong>Report.</strong> When you report someone, we keep the reason, where you reported from, and a copy the server makes at that moment. The copy holds their card, their bio if you two had booped, the whole conversation between you, a hello's included, the post's caption if you reported their post, and small copies of their photo and the post's photo. It holds no position, and no post's place or time.
+<ul>
+<li>The person you report is never told. No app can read a report, yours included.
+</li>
+<li>{{ page.operator }} gets an email carrying only the report's number, and reads the report on our server.
+</li>
+<li>A report is deleted automatically 90 days after it was made, even if either account is deleted first.
+</li>
+</ul>
+</li>
+</ul>
+<h3>Notifications</h3>
+<p>If you allow notifications, your phone's push token is kept with your account. It goes when you delete your account, and logging out asks our server to forget it. Whether "Hellos from people nearby" is on in the app's notification settings is kept with your account, for you alone in the app.</p>
+<p>Each notification travels through Apple's push service and carries the words you see:</p>
+<ul>
+<li>a message: the sender's name and the text;
+</li>
+<li>"(their name) replied to your moment", with no caption or text;
+</li>
+<li>"(their name) reacted to your post", with the reaction;
+</li>
+<li>"You and (their name) booped";
+</li>
+<li>"(their name) shared a post with you.";
+</li>
+<li>"(their name) nearby said hello", never with the hello's words.
+</li>
+</ul>
+<p>A notification for a message, a reply, a shared post or a hello also carries the ids of the conversation and the message, a boop's carries the conversation's id, and a reaction's carries the post's id. A conversation's id is made from the two account ids.</p>
+<h3>Crashes and diagnostics</h3>
+<p>weeboop has no crash reporter or analytics of its own, and sends nothing about how you use it. If you choose to send a crash report or feedback through TestFlight, Apple passes it to {{ page.operator }}, and a Claude session reads it to help fix the problem. Apple's TestFlight terms cover what Apple does with it. In a TestFlight build, Settings has a Diagnostics row: iOS's performance and diagnostic reports for weeboop are kept on your phone, and the row hands them to iOS's share sheet only when you tap it, for you to send where you choose. The app sends nothing itself.</p>
+<h2>Where it is kept, and who handles it for us</h2>
+<ul>
+<li><strong>Supabase</strong> keeps our sign-in records, database and photo storage in its Canada (Central) region, and runs our server code. Server code the app calls runs in Supabase's region nearest you, which may be outside Canada. Supabase keeps its own logs of the requests to our backend and of sign-ins, which can include your IP address; on our current plan, it keeps the request logs for one day. It may handle its logs, and other data it needs to run, secure and support its service, outside that region.
+</li>
+<li><strong>Apple</strong> runs Sign in with Apple and delivers notifications, and so sees what a notification says. It also answers the city lookup at a boop and the hometown search, names the place of each of your memories from its photo's position, and runs TestFlight.
+</li>
+<li><strong>Google</strong> runs Sign in with Google, if you use it. Our server code calls no Google address.
+</li>
+<li><strong>Resend</strong> sends {{ page.operator }} the email that a report arrived. It carries only the report's number.
+</li>
+<li><strong>Anthropic</strong> runs Claude, Anthropic's AI assistant. {{ page.operator }} builds, tests and fixes weeboop with Claude sessions, and these sessions can read what our server holds, your messages and positions among it, while they work on the app. They also read TestFlight feedback, and add testers invited by email.
+</li>
+</ul>
+<p>No other company receives your data. No data is sold, used for ads, or shared with data brokers.</p>
+<h2>How long it is kept</h2>
+<ul>
+<li>Your account, profile and posts: until you delete them or your account.
+</li>
+<li>An unanswered hello: 48 hours. A conversation with someone you haven't booped: 30 days after its last message.
+</li>
+<li>Your messages with your boops and the records of your boops: nothing deletes them, not even an account's deletion (see "What stays"). Unsending a message erases its text. After an un-boop, a new hello that continues your old conversation puts the whole of it under the 30 days.
+</li>
+<li>Your latest position: until a newer one replaces it, or you delete your account. Each position in your history: 30 days.
+</li>
+<li>Reports: 90 days.
+</li>
+</ul>
+<h2>Deleting your account</h2>
+<p>In weeboop, open Settings (the gear on the You tab), then Account → Delete account. If you signed in with Apple, Apple asks you to confirm, and weeboop's access to your Apple ID is revoked before anything is deleted. If you signed in with Google, the app disconnects Google first.</p>
+<p><strong>What goes, at once:</strong> your profile and bio, your hometown, every photo you uploaded, your posts with their reactions and views, your latest position and all your position history, your blocks, your push tokens, the notes that you opened a hello, any boop still waiting for a yes, your own yes on past boops, and your sign-in record.</p>
+<p><strong>What stays:</strong></p>
+<ul>
+<li><strong>Your messages stay in the other person's conversation</strong>, from an account shown as deleted. The conversation was theirs too. A conversation or a hello with someone you hadn't booped stays with them until its 30 days or its 48 hours are up.
+</li>
+<li>The record that the two of you met, and where, stays with them.
+</li>
+<li>Reports about you or by you stay until their 90 days are up.
+</li>
+</ul>
+<p>Logging out keeps your account as it is. It asks our server to forget that phone's push token, so its notifications stop.</p>
+<h2>Your choices</h2>
+<ul>
+<li>iOS asks you before weeboop may use location, Bluetooth, Nearby Interaction, the camera or notifications. You can turn each off in the iPhone's Settings.
+</li>
+<li>Block or report anyone from the "…" menu on their profile, their card, or in your conversation, a hello's included. Unblock in weeboop's Settings → Blocked.
+</li>
+<li>Being visible is always your choice, and so is saying hello. "Hellos from people nearby" in weeboop's Settings turns off notifications from people you haven't booped.
+</li>
+</ul>
+<h2>Children</h2>
+<p>The beta is for people aged {{ page.minimum_age }} and over.</p>
+<h2>Changes</h2>
+<p>This is a test, and it will change. When this page changes, so does the date at the top.</p>
+<h2>Contact</h2>
+<p><a href="mailto:{{ page.support_email }}">{{ page.support_email }}</a></p>
+</body>
+</html>
