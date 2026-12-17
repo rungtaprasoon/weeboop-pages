@@ -1,5 +1,5 @@
 ---
-effective: "2026-12-10"
+effective: "2026-12-17"
 operator: "Prasoon Rungta"
 support_email: "rungtaprasoon@gmail.com"
 minimum_age: "18"
@@ -27,6 +27,8 @@ a { color: #0a64d6; }
 <ul>
 <li>weeboop keeps what it needs to work: your account, your profile, the people you boop, your hellos, your messages and your posts.
 </li>
+<li>weeboop is for people aged 18 and over. It asks your birth date once and keeps only that you are 18 or over.
+</li>
 <li>No ads, no selling your data, no tracking you across other apps, and no analytics.
 </li>
 <li>While you are visible, and whenever the app is open, your phone sends its position to our server. The server keeps your latest position and the last 30 days of them, where no phone can read them, yours included. Other people in the app only ever get a spot blurred to about 50 metres, and only while you are both visible. All of it goes when you delete your account. A post also carries the exact place its photo was taken, and in the app only your boops see it.
@@ -43,6 +45,14 @@ a { color: #0a64d6; }
 <li><strong>Your email.</strong> The app never asks Apple for your email: it asks only for your name. When you sign in with Google, Google includes your Google email address, and our sign-in service keeps it with your sign-in record. That record is kept apart from the app's own data: the app's tables have no field for an email, and a database test checks that. The app never reads your email or shows it, and it is used for nothing but signing you in. When you sign in, the sign-in service also looks for an account with the same email, so that one person with both an Apple and a Google sign-in can be one account.
 </li>
 <li><strong>Your invite.</strong> You join the beta through Apple's TestFlight, from a public link or an email invite. Apple keeps the list of testers. It isn't kept in weeboop's backend. If {{ page.operator }} invites you by email, that is done through Apple's API from a session of Claude, Anthropic's AI assistant, so your email also passes through Anthropic's service on its way to Apple.
+</li>
+<li><strong>Your age.</strong> At sign-up, or once when you next open the app if your account is older, weeboop asks your birth date. Your phone checks that you are 18 or over and sends only that answer, yes, to our server. Your birth date itself is never sent or kept. Under 18, you can't make an account.
+<ul>
+<li>If you're under 18, your phone remembers it, so sign-up stops there next time. That note stays on your phone and isn't sent to us.
+</li>
+</ul>
+</li>
+<li><strong>Your gender, if you give it.</strong> At sign-up you can choose Woman, Man, Non-binary or Prefer not to say, or skip it. We keep your choice with your account, and in the app only you can see it. It isn't shown to anyone or used to show you to anyone.
 </li>
 </ul>
 <h3>Your profile</h3>
@@ -71,7 +81,7 @@ a { color: #0a64d6; }
 <h3>Messages</h3>
 <p>The text of each message you send a boop, or someone you said hello to or who said hello to you, when it was sent, and when it was delivered and read. If you unsend a message, its text is erased and an empty message stays in its place. If you delete a message for yourself, a note that you hid it is kept, for you alone in the app.</p>
 <h3>Hellos</h3>
-<p>You can say hello to someone you can see: you are both visible, inside each other's circle, you haven't booped, and neither of you has blocked the other. A hello is one message, and it waits 24 hours for their reply: nothing more can be sent while it waits, and if they haven't replied by then, you can send a new hello. Once they reply it is a conversation, and the two of you can write in it only while you are near each other and for 2 minutes after.</p>
+<p>You can say hello to someone you can see: you are both visible, inside each other's circle, you haven't booped, and neither of you has blocked the other. A hello is one message, and it waits 24 hours for their reply: nothing more can be sent while it waits. Once they reply it is a conversation, and the two of you can write in it only while you are near each other and for 2 minutes after.</p>
 <ul>
 <li><strong>What is kept.</strong> The hello: its message, who sent it, and when it was answered. That you opened a hello you got, kept for you alone in the app. When the two of you were last near enough to talk, and whether your conversation was open at the last position either of you sent, which no phone reads.
 </li>
@@ -105,13 +115,13 @@ a { color: #0a64d6; }
 </li>
 </ul>
 <h3>Being visible</h3>
-<p>Being visible lets people near you see your card and say hello to you. You choose when, and for how long: 15 minutes, an hour, or until you stop, which ends on its own after 3 hours.</p>
+<p>Being visible lets the visible people near you see you: the people you've booped, and others. Someone you haven't booped can open your card and say hello to you. Someone you have booped can open your profile and message you. You choose when, and for how long: 15 minutes, an hour, or until you stop, which ends on its own after 3 hours.</p>
 <ul>
 <li>While you are visible, your phone reads its position and keeps reading it while locked, until your visible time ends. The app asks for location only "while using the app" and never for "always".
 </li>
-<li>You and another visible person see each other only when you are inside each other's circle: no farther apart than the smaller of your two reaches. Their phone is told your name and account id and a spot blurred to about 50 metres, the same spot for everyone who asks. Your exact location is never shared with anyone in the app. Their phone is never told how accurate your position is, your reach, or anything about your visible time. People near you come nearest first.
+<li>You and another visible person see each other only when you are inside each other's circle: no farther apart than the smaller of your two reaches. Their phone is told your name and account id, whether you two have booped, and a spot blurred to about 50 metres, the same spot for everyone who asks. Your exact location is never shared with anyone in the app. Their phone is never told how accurate your position is, your reach, or anything about your visible time.
 </li>
-<li>Their City shows you as a dot on its map and as a face on its nearby side, and either opens your card. When you come inside someone's circle, or stop being visible inside it, their phone is only told to ask again: the nudge carries nothing of you, no id, no place and no time.
+<li>Their City shows you as a dot on its map and as a face on its nearby side, with a green ring if you two have booped. A switch on their City (Everyone · Boops · Others) changes only what they see, never who sees you. When you come inside someone's circle, or stop being visible inside it, their phone is only told to ask again: the nudge carries nothing of you, no id, no place and no time.
 </li>
 <li>The server can't check where a phone really is. So a phone that reports a false location can see who is visible near that place.
 </li>
@@ -176,12 +186,14 @@ a { color: #0a64d6; }
 </li>
 <li>Your latest position: until a newer one replaces it, or you delete your account. Each position in your history: 30 days.
 </li>
+<li>The time your phone was marked as moving too fast: until a newer mark replaces it, or you delete your account.
+</li>
 <li>Reports: 90 days.
 </li>
 </ul>
 <h2>Deleting your account</h2>
 <p>In weeboop, open Settings (the gear on the You tab), then Account → Delete account. If you signed in with Apple, Apple asks you to confirm, and weeboop's access to your Apple ID is revoked before anything is deleted. If you signed in with Google, the app disconnects Google first.</p>
-<p><strong>What goes, at once:</strong> your profile and bio, your hometown, every photo you uploaded, your posts with their reactions and views, your latest position and all your position history, your blocks, your push tokens, the notes that you opened a hello, any boop still waiting for a yes, your own yes on past boops, and your sign-in record.</p>
+<p><strong>What goes, at once:</strong> your profile and bio, your hometown, every photo you uploaded, your posts with their reactions and views, your latest position and all your position history, the time your phone was last marked as moving too fast, your blocks, your push tokens, the notes that you opened a hello, any boop still waiting for a yes, your own yes on past boops, and your sign-in record.</p>
 <p><strong>What stays:</strong></p>
 <ul>
 <li><strong>Your messages stay in the other person's conversation</strong>, from an account shown as deleted. The conversation was theirs too. A conversation or a hello with someone you hadn't booped stays with them until its 30 days or its 48 hours are up.
@@ -203,6 +215,7 @@ a { color: #0a64d6; }
 </ul>
 <h2>Children</h2>
 <p>The beta is for people aged {{ page.minimum_age }} and over.</p>
+<p>Anyone under 18 can't make an account.</p>
 <h2>Changes</h2>
 <p>This is a test, and it will change. When this page changes, so does the date at the top.</p>
 <h2>Contact</h2>
